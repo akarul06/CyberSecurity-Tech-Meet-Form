@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cyber Security Tech Meet Registration</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('https://i.pinimg.com/736x/0c/cf/81/0ccf81a278d9e1404de4c921f3f84c29.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      min-height: 100vh;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.7);
+      min-height: 100vh;
+      width: 100%;
+      padding: 50px 20px;
+    }
+
+    /* Header Styling */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-family:'time new roman';
+      font-size: 50px;
+      background: linear-gradient(90deg, #80e3ff, #df99fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .header h2 {
+      font-family:'Playfair Display', serif;  
+      font-size: 18px;
+      color: #ffffff;
+       letter-spacing: 1.5px
+    }
+
+    /* Form Container with Animation */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      animation: zoomOut 1s ease;
+    }
+
+    @keyframes zoomOut {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="url"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 8px;
+      border: none;
+      background-color: #ffffff;
+      color: #333;
+      font-size: 15px;
+    }
+
+    input[type="submit"] {
+      margin-top: 25px;
+      width: 100%;
+      background-color: #4b0082;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #6a0dad;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="header">
+      <h1>Cyber Security Tech Meet</h1>
+      <h2>Vallal P.T.Lee Chengalvaraya Naicker Arts and Science College</h2>
+    </div>
+
+    <div class="container">
+      <form action="#" method="POST">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+        <label for="mobile">Mobile Number:</label>
+        <input type="tel" id="mobile" name="mobile" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required />
+
+        <label for="course">Course:</label>
+        <input type="text" id="course" name="course" placeholder="e.g. B.Sc Computer Science" required />
+
+        <label for="year">Year:</label>
+        <select id="year" name="year" required>
+          <option value="">Select Year</option>
+          <option value="1st Year">1st Year</option>
+          <option value="2nd Year">2nd Year</option>
+          <option value="3rd Year">3rd Year</option>
+        </select>
+
+        <label for="video">Video Submission (Google Drive Link):</label>
+        <input type="url" id="video" name="video" placeholder="Paste your video Drive link here" required />
+
+        <input type="submit" value="Submit Registration" />
+      </form>
+    </div>
+
+    <footer>
+      &copy; 2025 Cyber Security Tech Meet | Designed by Students
+    </footer>
+  </div>
+  <script>
+  const form = document.getElementById('registrationForm');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault(); // prevent default form submission
+
+    const formData = {
+      name: document.getElementById('name').value,
+      mobile: document.getElementById('mobile').value,
+      course: document.getElementById('course').value,
+      year: document.getElementById('year').value,
+      video: document.getElementById('video').value
+    };
+
+    fetch('https://script.google.com/macros/s/AKfycbyAvWNOyBJ9cIVdjA2H2legcoXBebRTjHbLNUfNvIq9bIBkGgfwOvDw_LKipv51-Gg/exec', {
+      method: 'POST',
+      body: JSON.stringify(formData),
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(res => res.text())
+    .then(response => {
+      alert("Registration successful!");
+      form.reset();
+    })
+    .catch(err => {
+      alert("Something went wrong.");
+      console.error(err);
+    });
+  });
+</script>
+</body>
+</html>
